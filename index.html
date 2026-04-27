@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Data Website</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #fff5f5;
+        }
+
+        .banner {
+            background: #ff4d4d;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .banner img {
+            height: 60px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b30000;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-left: 6px solid #ff4d4d;
+            margin: 15px 0;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #990000;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="banner">
+    <!-- 🔴 Replace this with your base64 logo -->
+    <img src="data:image/png;base64,PUT_YOUR_BASE64_HERE">
+</div>
+
+<h1>Live Data Dashboard</h1>
+
+<div class="container" id="dataContainer"></div>
+
+<script>
+const API_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+fetch(API_URL)
+.then(res => res.json())
+.then(data => {
+    let container = document.getElementById("dataContainer");
+
+    data.forEach(item => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="row"><span class="label">Name:</span> ${item.Name}</div>
+            <div class="row"><span class="label">Category:</span> ${item.Category}</div>
+            <div class="row"><span class="label">Status:</span> ${item.Status}</div>
+            <div class="row"><span class="label">Date:</span> ${item.Date}</div>
+        `;
+
+        container.appendChild(card);
+    });
+});
+</script>
+
+</body>
+</html>
